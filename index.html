@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freelance Rate Calculator — Find Your True Hourly & Day Rate</title>
+  <meta name="description" content="Find the hourly rate, day rate, and monthly revenue you need to hit your income goal. Works backwards from your target net income — including taxes, expenses, and schedule.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://freelanceratecalculator.app/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Freelance Rate Calculator — Find Your True Hourly & Day Rate">
+  <meta property="og:description" content="Works backwards from your target net income to tell you exactly what to charge. Includes US tax brackets, self-employment tax, and business expenses.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://freelanceratecalculator.app/">
+
+  <!-- Schema.org structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Freelance Rate Calculator",
+    "url": "https://freelanceratecalculator.app/",
+    "description": "Calculate the hourly rate, day rate, and monthly revenue you need as a freelancer based on your target net income, taxes, and expenses.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Google AdSense — replace ca-pub-XXXXXXXXXXXXXXXX with your publisher ID -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F5F0E8;
+      --bg-card: #fff;
+      --ink: #1A1714;
+      --ink-2: #6B6560;
+      --green: #1C4A3A;
+      --green-light: #E8F0ED;
+      --amber: #C17B2A;
+      --border: rgba(26,23,20,0.12);
+      --border-mid: rgba(26,23,20,0.22);
+      --radius: 4px;
+      --radius-lg: 6px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1A1714;
+        --bg-card: #221F1B;
+        --ink: #F0EBE1;
+        --ink-2: #9B9590;
+        --green: #4A9A7A;
+        --green-light: #1A2E28;
+        --amber: #E09A4A;
+        --border: rgba(240,235,225,0.1);
+        --border-mid: rgba(240,235,225,0.2);
+      }
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .page { max-width: 720px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+    /* Masthead */
+    .ed-masthead { border-top: 2.5px solid var(--ink); padding-top: 1rem; margin-bottom: 2rem; }
+    .ed-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 0.75rem; }
+    .ed-title { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; color: var(--ink); margin-bottom: 0.75rem; }
+    .ed-title em { font-style: italic; color: var(--green); }
+    .ed-rule { border: none; border-top: 0.5px solid var(--border-mid); margin: 1rem 0; }
+    .ed-deck { font-size: 0.9rem; color: var(--ink-2); line-height: 1.6; max-width: 500px; }
+
+    /* Ad slot */
+    .ad-slot {
+      background: var(--bg-card);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius);
+      min-height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      color: var(--ink-2);
+      font-size: 12px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .ed-slabel {
+      font-size: 10px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-2);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ed-slabel::after { content: ''; flex: 1; height: 0.5px; background: var(--border); }
+
+    .fgroup { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 1rem; }
+    .fgroup.three { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; color: var(--ink-2); }
+
+    .pw, .sw { position: relative; }
+    .pw::before { content: "$"; position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 13px; color: var(--ink-2); pointer-events: none; z-index: 1; }
+    .sw::after { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--ink-2); pointer-events: none; }
+    .sw.hrs::after { content: "hrs"; }
+    .sw.days::after { content: "days"; }
+    .sw.wks::after { content: "wks"; }
+    .sw.pct::after { content: "%"; }
+
+    input[type="number"], select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 0.5px solid var(--border-mid);
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.15s;
+      -moz-appearance: textfield;
+    }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+    .pw input { padding-left: 22px; }
+    .sw input { padding-right: 32px; }
+    input:focus, select:focus { border-color: var(--green); box-shadow: 0 0 0 2px var(--green-light); }
+
+    .toggle-btn {
+      font-size: 12px;
+      color: var(--ink-2);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: none;
+      background: none;
+      padding: 0;
+      margin-bottom: 1rem;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .collapsible { display: none; }
+    .collapsible.open { display: block; }
+
+    .exp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: 8px; margin-bottom: 8px; }
+    .exp-item { display: flex; flex-direction: column; gap: 4px; }
+    .exp-item label { font-size: 11px; color: var(--ink-2); }
+    .exp-section-header { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.09em; color: var(--ink-2); margin: 12px 0 8px; padding-top: 12px; border-top: 0.5px solid var(--border); }
+    .exp-section-header:first-child { border-top: none; padding-top: 0; margin-top: 0; }
+    .exp-total { font-size: 12px; color: var(--ink-2); margin-top: 10px; padding-top: 10px; border-top: 0.5px solid var(--border); }
+    .exp-total strong { color: var(--ink); }
+
+    /* Results band */
+    .results-band { background: var(--green); border-radius: var(--radius-lg); padding: 1.75rem; margin-bottom: 1rem; }
+    .results-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; background: rgba(255,255,255,0.15); border-radius: 2px; overflow: hidden; }
+    .rcard { background: var(--green); padding: 1.25rem 1rem; }
+    .rcard .rl { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.09em; color: rgba(255,255,255,0.6); margin-bottom: 8px; }
+    .rcard .rv { font-family: 'DM Serif Display', serif; font-size: clamp(1.6rem, 3.5vw, 2.2rem); color: #fff; line-height: 1; }
+    .rcard .rs { font-size: 11px; color: rgba(255,255,255,0.55); margin-top: 6px; }
+
+    .brow { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 0.5px solid var(--border); }
+    .brow:last-child { border-bottom: none; font-weight: 500; }
+    .brow span:first-child { color: var(--ink-2); }
+    .brow:last-child span:first-child { color: var(--ink); }
+
+    .binfo { font-size: 11px; color: var(--ink-2); margin-top: 8px; margin-bottom: 1rem; }
+    .warn { font-size: 12px; color: var(--amber); margin-top: 10px; display: none; padding: 8px 12px; background: var(--green-light); border-radius: var(--radius); }
+
+    /* Explainer */
+    .explainer { font-size: 0.875rem; color: var(--ink-2); line-height: 1.75; }
+    .explainer h2 { font-family: 'DM Serif Display', serif; font-size: 1.2rem; font-weight: 400; color: var(--ink); margin: 1.5rem 0 0.4rem; }
+    .explainer h2:first-child { margin-top: 0; }
+    .explainer p { margin-bottom: 0.65rem; }
+
+    footer { margin-top: 2.5rem; font-size: 11px; color: var(--ink-2); text-align: center; border-top: 0.5px solid var(--border); padding-top: 1.5rem; }
+    footer a { color: var(--ink-2); }
+
+    @media (max-width: 480px) {
+      .results-grid { grid-template-columns: 1fr; }
+      .rcard { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <div class="ed-masthead">
+    <p class="ed-eyebrow">Freelance Rate Calculator</p>
+    <h1 class="ed-title">What do you<br>actually need<br>to <em>charge?</em></h1>
+    <hr class="ed-rule">
+    <p class="ed-deck">Enter your target take-home income. We work backwards through taxes, expenses, and your schedule to tell you the exact rate you need.</p>
+  </div>
+
+  <!-- Ad slot (top) — replace with real AdSense unit -->
+  <!--
+  <div class="ad-slot">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+         data-ad-slot="XXXXXXXXXX"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+  -->
+
+  <div class="card">
+    <p class="ed-slabel">Income goal</p>
+    <div class="fgroup">
+      <div class="field">
+        <label for="netIncome">Target annual net income</label>
+        <div class="pw"><input type="number" id="netIncome" value="80000" min="0" step="1000" aria-label="Target annual net income"></div>
+      </div>
+      <div class="field">
+        <label for="bizExpenses">Monthly business expenses</label>
+        <div class="pw"><input type="number" id="bizExpenses" value="500" min="0" step="10" aria-label="Monthly business expenses"></div>
+      </div>
+    </div>
+    <button class="toggle-btn" onclick="toggleExp()" aria-expanded="false" id="expToggleBtn">+ Help me estimate my expenses</button>
+    <div class="collapsible" id="expSection">
+      <div style="border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1rem; margin-bottom: 0.5rem;">
+        <p class="exp-section-header">Software &amp; subscriptions</p>
+        <div class="exp-grid">
+          <div class="exp-item"><label>Project mgmt / tools</label><div class="pw"><input type="number" class="exp-input" value="0" min="0" step="5"></div></div>
+          <div class="exp-item"><label>Design / creative apps</label><div class="pw"><input type="number" class="exp-input" value="0" min="0" step="5"></div></div>
+          <div class="exp-item"><label>Cloud storage / hosting</label><div class="pw"><input type="number" class="exp-input" value="0" min="0" step="5"></div></div>
+          <div class="exp-item"><label>Other subscriptions</label><div class="pw"><input type="number" class="exp-input" value="0" min="0" step="5"></div></div>
+        </div>
+        <p class="exp-section-header">Equipment &amp; workspace</p>
+        <div class="exp-grid">
+          <div class="exp-item"><label>Phone (work portion)</label><div class="pw"><input type="number" class="exp-input" value="0" min="0" step="5"></div></div>
+          <div class="exp-item"><label>Internet (work portion)</label><div class="pw"><input type="number" class="exp-input" value="0" min="0" step="5"></div></div>
+          <div class="exp-item"><label>Office / coworking</label><div class="pw"><input type="number" class="exp-input" value="0" min="0" step="10"></div></div>
+          <div class="exp-item"><label>Equipment / hardware</label><div class="pw"><input type="number" class="exp-input" value="0" min="0" step="10"></div></div>
+        </div>
+        <p class="exp-section-header">Professional</p>
+        <div class="exp-grid">
+          <div class="exp-item"><label>Professional development</label><div class="pw"><input type="number" class="exp-input" value="0" min="0" step="10"></div></div>
+          <div class="exp-item"><label>Marketing / portfolio</label><div class="pw"><input type="number" class="exp-input" value="0" min="0" step="10"></div></div>
+          <div class="exp-item"><label>Accounting / legal</label><div class="pw"><input type="number" class="exp-input" value="0" min="0" step="10"></div></div>
+          <div class="exp-item"><label>Business insurance</label><div class="pw"><input type="number" class="exp-input" value="0" min="0" step="10"></div></div>
+        </div>
+        <p class="exp-total">Monthly total: <strong id="expTotal">$0</strong> &nbsp;&middot;&nbsp; Annual: <strong id="expAnnual">$0</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="ed-slabel">Work schedule</p>
+    <div class="fgroup three">
+      <div class="field">
+        <label for="hoursPerDay">Billable hours per day</label>
+        <div class="sw hrs"><input type="number" id="hoursPerDay" value="6" min="1" max="12" step="0.5"></div>
+      </div>
+      <div class="field">
+        <label for="daysPerWeek">Billable days per week</label>
+        <div class="sw days"><input type="number" id="daysPerWeek" value="5" min="1" max="7" step="0.5"></div>
+      </div>
+      <div class="field">
+        <label for="weeksOff">Weeks off per year</label>
+        <div class="sw wks"><input type="number" id="weeksOff" value="4" min="0" max="30" step="1"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="ed-slabel">Taxes</p>
+    <div class="fgroup" id="flatTaxGroup">
+      <div class="field">
+        <label for="taxRate">Flat tax rate</label>
+        <div class="sw pct"><input type="number" id="taxRate" value="25" min="0" max="60" step="1"></div>
+      </div>
+    </div>
+    <button class="toggle-btn" onclick="toggleAdv()" id="advToggleBtn">⚙ Use US tax brackets instead</button>
+    <div class="collapsible" id="advSection">
+      <div class="fgroup">
+        <div class="field">
+          <label for="filingStatus">Filing status</label>
+          <select id="filingStatus" onchange="calculate()">
+            <option value="single">Single</option>
+            <option value="mfj">Married filing jointly</option>
+            <option value="hoh">Head of household</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="stateTax">State income tax (est.)</label>
+          <div class="sw pct"><input type="number" id="stateTax" value="5" min="0" max="15" step="0.5"></div>
+        </div>
+      </div>
+      <p class="binfo" id="bracketInfo"></p>
+    </div>
+  </div>
+
+  <div class="results-band">
+    <div class="results-grid">
+      <div class="rcard">
+        <div class="rl">Hourly rate</div>
+        <div class="rv" id="hourlyRate">—</div>
+        <div class="rs" id="hourlySub"></div>
+      </div>
+      <div class="rcard">
+        <div class="rl">Day rate</div>
+        <div class="rv" id="dayRate">—</div>
+        <div class="rs" id="daySub"></div>
+      </div>
+      <div class="rcard">
+        <div class="rl">Monthly revenue</div>
+        <div class="rv" id="monthlyRate">—</div>
+        <div class="rs" id="monthlySub"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ad slot (bottom) — replace with real AdSense unit -->
+  <!--
+  <div class="ad-slot">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+         data-ad-slot="XXXXXXXXXX"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+  -->
+
+  <div class="card">
+    <p class="ed-slabel">How it breaks down</p>
+    <div class="brow"><span>Target net income</span><span id="bd-net">—</span></div>
+    <div class="brow"><span>Business expenses (annual)</span><span id="bd-biz">—</span></div>
+    <div class="brow"><span>Taxes</span><span id="bd-tax">—</span></div>
+    <div class="brow"><span>Gross revenue needed</span><span id="bd-gross">—</span></div>
+    <div class="brow"><span>Billable hours per year</span><span id="bd-hours">—</span></div>
+    <p class="warn" id="lowWarn">Your schedule gives fewer than 500 billable hours per year — consider adjusting your hours or time off.</p>
+  </div>
+
+  <div class="card explainer">
+    <h2>How to use this calculator</h2>
+    <p>Enter your target annual net income — the amount you want to actually take home after taxes. Then add your monthly business expenses (software, equipment, professional fees) and your typical work schedule. The calculator works backwards to tell you exactly what you need to charge.</p>
+
+    <h2>Why your rate is higher than you think</h2>
+    <p>Most freelancers undercharge because they forget to account for three things: taxes (including self-employment tax, which is 14.13% on top of income tax), business expenses that erode take-home pay, and the fact that not every hour is billable. This calculator accounts for all three.</p>
+
+    <h2>What is self-employment tax?</h2>
+    <p>When you're employed by a company, your employer pays half of your Social Security and Medicare taxes. As a freelancer, you pay both halves — an additional 14.13% on your net self-employment income. The US tax brackets option in this calculator includes this automatically.</p>
+
+    <h2>Hourly vs. day rate vs. monthly</h2>
+    <p>Most freelancers quote hourly rates for short or variable projects and day rates for longer engagements. Monthly revenue is useful for knowing how much to invoice in a typical month. All three are calculated from the same inputs — they're just different ways of expressing the same number.</p>
+  </div>
+
+  <footer>
+    <p>This calculator is for estimation purposes only and does not constitute tax or financial advice. Tax rates vary by location and individual circumstances. &nbsp;&middot;&nbsp; <a href="mailto:hello@freelanceratecalculator.app">Contact</a></p>
+  </footer>
+
+</div>
+
+<script>
+  let advMode = false, expMode = false;
+
+  const brackets = {
+    single: [{up:11600,r:.10},{up:47150,r:.12},{up:100525,r:.22},{up:191950,r:.24},{up:243725,r:.32},{up:609350,r:.35},{up:Infinity,r:.37}],
+    mfj:    [{up:23200,r:.10},{up:94300,r:.12},{up:201050,r:.22},{up:383900,r:.24},{up:487450,r:.32},{up:731200,r:.35},{up:Infinity,r:.37}],
+    hoh:    [{up:16550,r:.10},{up:63100,r:.12},{up:100500,r:.22},{up:191950,r:.24},{up:243700,r:.32},{up:609350,r:.35},{up:Infinity,r:.37}]
+  };
+
+  function effRate(income, status) {
+    const b = brackets[status]; let tax=0, prev=0;
+    for (let i=0;i<b.length;i++) {
+      if (income<=b[i].up){tax+=(income-prev)*b[i].r;break;}
+      tax+=(b[i].up-prev)*b[i].r; prev=b[i].up;
+    }
+    return tax/income;
+  }
+
+  function fmt(n) { return '$'+Math.round(n).toLocaleString(); }
+
+  function toggleExp() {
+    expMode = !expMode;
+    document.getElementById('expSection').classList.toggle('open', expMode);
+    document.getElementById('expToggleBtn').textContent = expMode ? '− Hide expense breakdown' : '+ Help me estimate my expenses';
+    document.getElementById('expToggleBtn').setAttribute('aria-expanded', expMode);
+    if (expMode) syncExpenses();
+  }
+
+  function toggleAdv() {
+    advMode = !advMode;
+    document.getElementById('advSection').classList.toggle('open', advMode);
+    document.getElementById('advToggleBtn').textContent = advMode ? '⚙ Use flat rate instead' : '⚙ Use US tax brackets instead';
+    document.getElementById('flatTaxGroup').style.display = advMode ? 'none' : '';
+    calculate();
+  }
+
+  function syncExpenses() {
+    let total = 0;
+    document.querySelectorAll('.exp-input').forEach(el => { total += parseFloat(el.value)||0; });
+    document.getElementById('expTotal').textContent = fmt(total);
+    document.getElementById('expAnnual').textContent = fmt(total*12);
+    document.getElementById('bizExpenses').value = Math.round(total);
+    calculate();
+  }
+
+  function calculate() {
+    const net  = parseFloat(document.getElementById('netIncome').value)||0;
+    const biz  = (parseFloat(document.getElementById('bizExpenses').value)||0)*12;
+    const hpd  = parseFloat(document.getElementById('hoursPerDay').value)||6;
+    const dpw  = parseFloat(document.getElementById('daysPerWeek').value)||5;
+    const woff = parseFloat(document.getElementById('weeksOff').value)||0;
+    const workWeeks   = 52 - woff;
+    const annualHours = workWeeks * dpw * hpd;
+    const annualDays  = workWeeks * dpw;
+
+    let taxRate;
+    if (advMode) {
+      const status = document.getElementById('filingStatus').value;
+      const state  = (parseFloat(document.getElementById('stateTax').value)||0)/100;
+      const se = 0.1413;
+      const fed = effRate((net+biz)*1.5, status);
+      taxRate = Math.min(fed+state+se, 0.65);
+      document.getElementById('bracketInfo').textContent =
+        'Estimated effective rate: '+(taxRate*100).toFixed(1)+'% (federal '+(fed*100).toFixed(1)+'% + self-employment '+(se*100).toFixed(1)+'% + state '+(state*100).toFixed(1)+'%)';
+    } else {
+      taxRate = (parseFloat(document.getElementById('taxRate').value)||25)/100;
+    }
+
+    const grossNeeded = (net+biz)/(1-taxRate);
+    const taxAmt  = grossNeeded - net - biz;
+    const hourly  = annualHours > 0 ? grossNeeded/annualHours : 0;
+    const daily   = hourly * hpd;
+    const monthly = grossNeeded / 12;
+
+    document.getElementById('hourlyRate').textContent  = fmt(hourly);
+    document.getElementById('hourlySub').textContent   = Math.round(annualHours).toLocaleString()+' billable hrs/yr';
+    document.getElementById('dayRate').textContent     = fmt(daily);
+    document.getElementById('daySub').textContent      = hpd+' hr days · '+Math.round(annualDays)+' days/yr';
+    document.getElementById('monthlyRate').textContent = fmt(monthly);
+    document.getElementById('monthlySub').textContent  = 'to net '+fmt(net/12)+'/mo';
+
+    document.getElementById('bd-net').textContent   = fmt(net);
+    document.getElementById('bd-biz').textContent   = fmt(biz);
+    document.getElementById('bd-tax').textContent   = fmt(taxAmt);
+    document.getElementById('bd-gross').textContent = fmt(grossNeeded);
+    document.getElementById('bd-hours').textContent = Math.round(annualHours).toLocaleString()+' hrs';
+
+    document.getElementById('lowWarn').style.display = (annualHours>0 && annualHours<500) ? 'block' : 'none';
+  }
+
+  document.querySelectorAll('input:not(.exp-input), select').forEach(el => el.addEventListener('input', calculate));
+  document.querySelectorAll('.exp-input').forEach(el => el.addEventListener('input', syncExpenses));
+  calculate();
+</script>
+</body>
+</html>
